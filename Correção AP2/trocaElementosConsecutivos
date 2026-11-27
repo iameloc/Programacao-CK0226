@@ -1,0 +1,37 @@
+#include <stdlib.h>
+#include <stdio.h>
+#include <math.h>
+
+typedef struct NoLista{
+    int valor;
+    struct NoLista *prox; 
+} NoLista;
+
+NoLista * troca(NoLista * p){
+    if(p==NULL || p->prox==NULL) return p;
+
+    NoLista * qant = p;
+    NoLista * q = p->prox;
+    NoLista * f = NULL;
+    int flag = 0;
+
+    while(qant!=NULL && q!=NULL){
+        qant->prox = q->prox;
+        q->prox = qant;
+
+        if(flag == 0){
+            p = q; flag++;
+        }else f->prox=q;
+
+        f=qant;
+        qant=qant->prox;
+
+        if(qant!=NULL && qant->prox!=NULL){
+            q = qant->prox;
+        }else break;
+    }
+    return p;
+}
+
+//erro: Não fiz o encadeamento corretamente.
+//aprendizado: Fazer o teste de mesa para mais casos.
